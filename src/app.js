@@ -22,9 +22,9 @@ app.disable('x-powered-by')
 app.use(helmet())
 app.use(
   cors({
-    // Only listed origins get CORS headers; browsers block every other site.
+    // Only listed origins get CORS headers; browsers block every other site. "*" allows every site.
     // Requests without an Origin header (curl, server-to-server) are unaffected.
-    origin: (origin, cb) => cb(null, !origin || allowedOrigins.includes(origin)),
+    origin: (origin, cb) => cb(null, !origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)),
   })
 )
 app.use(express.json({ limit: '20kb' }))
